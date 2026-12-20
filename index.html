@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEリージョン サポセン通信</title>
+<meta name="claude:search" content="東京NEリージョンのメンバー向け情報共有サイト。左側に重要なお知らせ、A/AS向け・エントリー向けのお知らせ、注目イベントのパネル、立上げ中チャプターのカード、お知らせ一覧が並び、右側にイベント日が色付きのカレンダーと今月の主要イベントがある縦2分割のポータル。お知らせやイベントをクリックすると詳細ページが開く。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#121012);--card:light-dark(#fff,#1d1a1d);--ink:light-dark(#1b1a1c,#f1eef0);--sub:light-dark(#605a5f,#b3abb1);--line:light-dark(#e3ddd9,#332e33);--red:#c8102e;--redsoft:light-dark(#fbe6e9,#3a1a20);--gold:light-dark(#9a6b00,#e6b84a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+a{color:inherit}h1,h2,h3{margin:0;line-height:1.2}
+h2{font-size:19px;font-weight:900;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+h2 small{font-size:13px;font-weight:500;color:var(--sub);margin-left:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.note{font-size:13px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff}
+header .wrap{padding-block:28px 24px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end}
+header h1{font-size:clamp(30px,5vw,46px);font-weight:900;letter-spacing:.02em}
+header h1 a{text-decoration:none}
+header .tag{font-size:13px;font-weight:700;opacity:.85;margin-bottom:4px}
+header p{margin:0;flex:1 1 340px;font-size:15px;line-height:1.7;opacity:.95}
+header p a{font-weight:700;text-underline-offset:3px}
+</style>
+<header>
+  <div class="wrap">
+    <div>
+      <div class="tag">東京NEリージョン</div>
+      <h1><a href="#">NEリージョン サポセン通信</a></h1>
+    </div>
+    <p>このサイトは、東京NEリージョンの全DNAメンバーへの情報共有と発信の場として運営されています。<br>お問い合わせは「<a href="#contact">こちら</a>」まで。</p>
+  </div>
+</header>
+
+<style>
+main.wrap{padding-block:24px 48px}
+.grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:24px;align-items:start}
+.left{display:grid;gap:24px}
+aside{display:grid;gap:24px}
+@media(min-width:960px){aside{position:sticky;top:16px}}
+@media(max-width:959px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap" id="home">
+<div class="grid">
+<div class="left">
+
+<style>
+.imp{border:2px solid var(--red)}
+.imp h2{color:var(--red)}
+.imp ol{list-style:none;margin:0;padding:0}
+.imp li a{display:flex;gap:12px;align-items:center;padding:10px 4px;border-top:1px solid var(--line);text-decoration:none;min-height:44px}
+.imp li:first-child a{border-top:0}
+.imp li a:hover .t{color:var(--red);text-decoration:underline}
+.imp time{font-size:13px;color:var(--sub);flex:none;font-variant-numeric:tabular-nums}
+.imp .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.badge{flex:none;font-size:12px;font-weight:700;background:var(--red);color:#fff;border-radius:4px;padding:1px 7px}
+</style>
+<section class="box imp">
+  <h2>重要なお知らせ<small>最大5件</small></h2>
+  <ol id="impList"></ol>
+</section>
+
+<style>
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.cat h2{font-size:17px}
+.cat h2 i{width:10px;height:22px;border-radius:3px;background:var(--red);flex:none}
+.cat.e h2 i{background:var(--gold)}
+.cat ul{list-style:none;margin:0;padding:0}
+.cat li a{display:block;padding:9px 0;border-top:1px solid var(--line);text-decoration:none;min-height:44px}
+.cat li a:hover b{color:var(--red)}
+.cat time{display:block;font-size:13px;color:var(--sub)}
+.cat b{font-weight:500}
+</style>
+<div class="cats">
+  <section class="box cat a"><h2><i></i>A/ASの皆さまへ</h2><ul id="catA"></ul></section>
+  <section class="box cat e"><h2><i></i>エントリーの皆さまへ</h2><ul id="catE"></ul></section>
+</div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;background:#1a0a0e;color:#fff;text-decoration:none;min-height:280px}
+.hero .art{position:relative;background:radial-gradient(circle at 50% 38%,#e6b84a 0 9%,transparent 10%),radial-gradient(circle at 50% 120%,#c8102e 0 55%,#7a0a1c 56% 100%);overflow:hidden}
+.hero .art svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{padding:28px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.hero .lab{font-size:13px;font-weight:700;color:#e6b84a}
+.hero h3{font-size:clamp(26px,3.4vw,38px);font-weight:900;line-height:1.1}
+.hero p{margin:0;font-size:15px;opacity:.9}
+.hero .go{margin-top:6px;align-self:flex-start;background:#e6b84a;color:#1a0a0e;font-weight:900;border-radius:999px;padding:10px 20px}
+.hero:hover .go{background:#fff}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.hero .art{height:170px}}
+</style>
+<a class="hero" href="https://ne-tokyo.com/region-award-2027" target="_blank" rel="noopener">
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+      <g fill="#e6b84a">
+        <path d="M168 70h64v18c0 32-14 52-32 58-18-6-32-26-32-58z"/>
+        <path d="M168 78h-20c0 22 10 34 24 38l-2-10c-8-3-12-12-12-20h10zM232 78h20c0 22-10 34-24 38l2-10c8-3 12-12 12-20h-10z"/>
+        <rect x="192" y="146" width="16" height="26"/><rect x="172" y="172" width="56" height="12" rx="2"/><rect x="162" y="184" width="76" height="14" rx="2"/>
+      </g>
+      <g fill="#fff" opacity=".85">
+        <circle cx="70" cy="60" r="3"/><circle cx="330" cy="50" r="4"/><circle cx="310" cy="120" r="2.5"/><circle cx="90" cy="140" r="2.5"/><circle cx="120" cy="40" r="2"/><circle cx="280" cy="30" r="2"/>
+      </g>
+      <g fill="#e6b84a" opacity=".7">
+        <rect x="60" y="100" width="6" height="14" transform="rotate(30 63 107)"/><rect x="340" y="90" width="6" height="14" transform="rotate(-25 343 97)"/><rect x="110" y="200" width="6" height="14" transform="rotate(60 113 207)"/><rect x="300" y="190" width="6" height="14" transform="rotate(-50 303 197)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="txt">
+    <span class="lab">いま一番のおすすめイベント</span>
+    <h3>リージョンアワード<br>2027</h3>
+    <p>仲間の貢献を称え、特別基調講演とディナーを楽しむ、年に一度の大イベントです。</p>
+    <span class="go">詳細・お申込みはこちら →</span>
+  </div>
+</a>
+
+<style>
+.chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ch{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.ch:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgb(0 0 0/.08)}
+.ch .st{align-self:flex-start;font-size:12px;font-weight:700;color:var(--red);background:var(--redsoft);border-radius:4px;padding:2px 8px}
+.ch h3{font-size:18px;font-weight:900}
+.ch p{margin:0;font-size:14px;color:var(--sub)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar span{display:block;height:100%;background:var(--red)}
+.ch .num{font-size:13px;color:var(--sub);display:flex;justify-content:space-between}
+.ch .num b{color:var(--ink);font-size:15px}
+@media(max-width:480px){.chs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section>
+  <h2>立上げ中チャプター<small>サンプル表示</small></h2>
+  <div class="chs" id="chs"></div>
+</section>
+
+<style>
+.news{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.nw{flex:0 0 min(240px,78%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;display:flex;flex-direction:column;gap:6px}
+.nw:hover b{color:var(--red)}
+.nw .k{font-size:12px;font-weight:700;color:var(--sub)}
+.nw b{font-weight:700;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nw time{margin-top:auto;font-size:13px;color:var(--sub)}
+.nnav{display:flex;gap:8px;margin-left:auto}
+.nnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
+</style>
+<section>
+  <h2>お知らせ<span class="nnav"><button id="nPrev" aria-label="前へ">‹</button><button id="nNext" aria-label="次へ">›</button></span></h2>
+  <div class="news" id="news"></div>
+</section>
+
+</div>
+
+<aside>
+<style>
+.cal-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.cal-h h2{margin:0}
+.cal-h .m{margin-left:auto;font-weight:900;font-size:17px;font-variant-numeric:tabular-nums}
+.cal-h button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:17px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal .w{font-size:12px;font-weight:700;color:var(--sub);padding:4px 0}
+.cal .w:first-child,.cal .su{color:var(--red)}.cal .w:last-child,.cal .sa{color:#2b6cb0}
+.cal .d{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;font-size:15px;font-variant-numeric:tabular-nums;position:relative}
+.cal .o{opacity:.3}
+.cal .today{outline:2px solid var(--ink);outline-offset:-2px}
+.cal a.d{background:var(--red);color:#fff;font-weight:900;text-decoration:none}
+.cal a.d:hover{background:#9e0c24}
+.cal a.d.many::after{content:"";position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:#e6b84a}
+.legend{display:flex;gap:14px;margin-top:10px;font-size:13px;color:var(--sub)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--red);vertical-align:-1px;margin-right:4px}
+</style>
+<section class="box">
+  <div class="cal-h"><h2>スケジュール</h2><button id="cPrev" aria-label="前の月">‹</button><span class="m" id="cMonth"></span><button id="cNext" aria-label="次の月">›</button></div>
+  <div class="cal" id="cal"></div>
+  <div class="legend"><span><i></i>イベントあり（クリックで詳細）</span></div>
+</section>
+
+<style>
+.ev{list-style:none;margin:0;padding:0}
+.ev a{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);text-decoration:none}
+.ev li:first-child a{border-top:0}
+.ev .dt{background:var(--redsoft);border-radius:10px;text-align:center;padding:6px 0;line-height:1.1}
+.ev .dt b{display:block;font-size:22px;font-weight:900;color:var(--red)}
+.ev .dt span{font-size:12px;color:var(--sub)}
+.ev .nm{font-weight:700;line-height:1.4}
+.ev a:hover .nm{color:var(--red)}
+.ev .pl{font-size:13px;color:var(--sub)}
+.empty{color:var(--sub);font-size:14px;padding:8px 0}
+</style>
+<section class="box">
+  <h2 id="evTitle">今月の主要イベント</h2>
+  <ul class="ev" id="evList"></ul>
+</section>
+<p class="note">掲載中のお知らせ・イベント・チャプターはサンプルです。</p>
+</aside>
+</div>
+</main>
+
+<style>
+#detail{display:none;padding-block:28px 56px}
+body.dt #home{display:none}body.dt #detail{display:block}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;text-decoration:none;color:var(--red)}
+.art2{max-width:760px;margin-top:8px}
+.art2 .meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--sub);margin-bottom:10px}
+.art2 .meta .badge{align-self:center}
+.art2 h1{font-size:clamp(26px,4vw,38px);font-weight:900;line-height:1.2;margin-bottom:18px}
+.art2 .body{font-size:17px;line-height:1.9}
+.art2 dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px 16px;margin:20px 0;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.art2 dt{font-weight:700;color:var(--sub)}.art2 dd{margin:0}
+</style>
+<section id="detail" class="wrap" aria-live="polite">
+  <a class="back" href="#">← トップへ戻る</a>
+  <article class="art2" id="dBody"></article>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:20px 0;font-size:13px;color:var(--sub)}
+</style>
+<footer><div class="wrap">© 東京NEリージョン サポートセンター</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const W='日月火水木金土';
+const fmt=d=>{const [y,m,dd]=d.split('-').map(Number);return `${y}.${String(m).padStart(2,'0')}.${String(dd).padStart(2,'0')}`};
+const wd=d=>{const [y,m,dd]=d.split('-').map(Number);return W[new Date(y,m-1,dd).getDay()]};
+
+/* ===== お知らせデータ（cat: imp=重要 / a=A/AS / e=エントリー / n=一般） ===== */
+const posts=[
+ {id:'n1',cat:'imp',date:'2026-12-18',title:'【必読】リージョンアワード2027 参加申込の締切は1月16日（土）です',body:'リージョンアワード2027の参加申込締切が近づいています。チャプター単位での取りまとめにご協力ください。\n申込みは公式ページから受け付けています。'},
+ {id:'n2',cat:'imp',date:'2026-12-15',title:'年末年始のサポートセンター休業期間（12/28〜1/4）のお知らせ',body:'12月28日（月）〜1月4日（月）はサポートセンターを休業いたします。期間中のお問い合わせは1月5日以降、順次対応いたします。'},
+ {id:'n3',cat:'imp',date:'2026-12-10',title:'2027年度 リーダーシップチーム研修の日程が確定しました',body:'2027年度のLT研修の日程が確定しました。対象の皆さまはカレンダーをご確認のうえ、ご予定の確保をお願いします。'},
+ {id:'n4',cat:'imp',date:'2026-12-05',title:'会員更新手続きのオンライン化について',body:'2027年1月より、会員更新手続きはオンラインフォームに一本化されます。詳しい手順は追ってご案内します。'},
+ {id:'n5',cat:'imp',date:'2026-12-01',title:'リージョン公式LINEの登録をお願いします',body:'重要なお知らせを確実にお届けするため、リージョン公式LINEへのご登録をお願いします。'},
+ {id:'a1',cat:'a',date:'2026-12-17',title:'1月度 A/AS定例ミーティングのご案内',body:'1月度のA/AS定例ミーティングを開催します。各チャプターの状況共有と、上期の重点施策について話し合います。'},
+ {id:'a2',cat:'a',date:'2026-12-11',title:'チャプター訪問スケジュール（1〜3月）を共有します',body:'1〜3月のチャプター訪問スケジュールを共有します。担当チャプターをご確認ください。'},
+ {id:'a3',cat:'a',date:'2026-12-03',title:'メンバー推移レポート（11月分）を公開しました',body:'11月分のメンバー推移レポートを公開しました。各チャプターへのフィードバックにご活用ください。'},
+ {id:'e1',cat:'e',date:'2026-12-16',title:'新メンバーオリエンテーション 1月開催分の受付を開始しました',body:'1月開催の新メンバーオリエンテーションの受付を開始しました。入会3か月以内の方はぜひご参加ください。'},
+ {id:'e2',cat:'e',date:'2026-12-09',title:'はじめてのリファーラル入門講座（オンライン）',body:'リファーラルの基本をオンラインで学べる入門講座です。録画視聴も可能です。'},
+ {id:'e3',cat:'e',date:'2026-12-02',title:'よくあるご質問（FAQ）を更新しました',body:'エントリーの皆さまから寄せられたご質問をもとに、FAQを更新しました。'},
+ {id:'g1',cat:'n',date:'2026-12-19',title:'12月のリージョン全体会議 レポートを掲載しました',body:'12月のリージョン全体会議の内容をレポートにまとめました。'},
+ {id:'g2',cat:'n',date:'2026-12-14',title:'新ディレクターコンサルタント就任のお知らせ',body:'新たにディレクターコンサルタントが就任しました。今後ともよろしくお願いいたします。'},
+ {id:'g3',cat:'n',date:'2026-12-08',title:'チャプター対抗ビジターデー 結果発表',body:'11月に実施したチャプター対抗ビジターデーの結果を発表します。ご協力ありがとうございました。'},
+ {id:'g4',cat:'n',date:'2026-12-04',title:'サポセン通信サイトをオープンしました',body:'東京NEリージョンの情報共有の場として、サポセン通信サイトをオープンしました。'},
+ {id:'g5',cat:'n',date:'2026-11-27',title:'講師登録制度の募集要項を公開しました',body:'リージョン内の講師登録制度の募集要項を公開しました。'}
+];
+
+/* ===== イベントデータ（major:true が「主要イベント」） ===== */
+const events=[
+ {id:'e-1',date:'2026-12-22',time:'19:00〜21:00',title:'リージョン忘年会',place:'都内会場',major:true,body:'1年の締めくくりに、リージョン全体で集まる忘年会です。'},
+ {id:'e-2',date:'2026-12-08',time:'10:00〜12:00',title:'A/AS定例ミーティング（12月）',place:'オンライン',major:true,body:'12月度のA/AS定例ミーティングです。'},
+ {id:'e-3',date:'2026-12-12',time:'13:00〜16:00',title:'メンバーサクセスプログラム',place:'リージョンオフィス',major:true,body:'新メンバー向けのトレーニングです。'},
+ {id:'e-4',date:'2026-12-16',time:'19:30〜20:30',title:'リファーラル入門講座',place:'オンライン',major:true,body:'リファーラルの基本を学ぶ講座です。'},
+ {id:'e-5',date:'2026-12-03',time:'14:00〜17:00',title:'LTトレーニング',place:'リージョンオフィス',major:true,body:'リーダーシップチーム向けトレーニングです。'},
+ {id:'e-6',date:'2026-12-16',time:'12:00〜13:00',title:'チャプター立上げ説明会',place:'オンライン',major:false,body:'立上げ中チャプターの説明会です。'},
+ {id:'e-7',date:'2027-01-12',time:'10:00〜12:00',title:'A/AS定例ミーティング（1月）',place:'オンライン',major:true,body:'1月度のA/AS定例ミーティングです。'},
+ {id:'e-8',date:'2027-01-16',time:'23:59',title:'リージョンアワード申込締切',place:'—',major:true,body:'リージョンアワード2027の参加申込締切日です。',link:'https://ne-tokyo.com/region-award-2027'},
+ {id:'e-9',date:'2027-01-23',time:'13:00〜16:00',title:'新メンバーオリエンテーション',place:'リージョンオフィス',major:true,body:'入会3か月以内の方向けのオリエンテーションです。'},
+ {id:'e-10',date:'2027-01-30',time:'14:00〜17:00',title:'LT研修（上期）',place:'都内会場',major:true,body:'2027年度上期のLT研修です。'}
+];
+
+/* ===== 立上げ中チャプター（ダミー） ===== */
+const chapters=[
+ {id:'c1',name:'（仮称）上野チャプター',area:'台東区',stage:'コアグループ形成中',now:14,goal:25,body:'上野エリアで新チャプターを立上げ中です。'},
+ {id:'c2',name:'（仮称）北千住チャプター',area:'足立区',stage:'ローンチ準備',now:21,goal:25,body:'北千住エリアで新チャプターを立上げ中です。'},
+ {id:'c3',name:'（仮称）錦糸町チャプター',area:'墨田区',stage:'メンバー募集中',now:8,goal:25,body:'錦糸町エリアで新チャプターを立上げ中です。'},
+ {id:'c4',name:'（仮称）柏チャプター',area:'千葉県柏市',stage:'説明会開催中',now:5,goal:25,body:'柏エリアで新チャプターを立上げ中です。'}
+];
+
+const byDate=(a,b)=>b.date.localeCompare(a.date);
+const $=i=>document.getElementById(i);
+
+$('impList').innerHTML=posts.filter(p=>p.cat==='imp').sort(byDate).slice(0,5).map(p=>`<li><a href="#${p.id}"><span class="badge">重要</span><span class="t">${esc(p.title)}</span><time>${fmt(p.date)}</time></a></li>`).join('');
+const catList=c=>posts.filter(p=>p.cat===c).sort(byDate).slice(0,4).map(p=>`<li><a href="#${p.id}"><time>${fmt(p.date)}</time><b>${esc(p.title)}</b></a></li>`).join('');
+$('catA').innerHTML=catList('a');$('catE').innerHTML=catList('e');
+$('chs').innerHTML=chapters.map(c=>`<a class="ch" href="#${c.id}"><span class="st">${esc(c.stage)}</span><h3>${esc(c.name)}</h3><p>${esc(c.area)}</p><div class="bar"><span style="width:${Math.min(100,c.now/c.goal*100)}%"></span></div><div class="num"><span>メンバー</span><span><b>${c.now}</b> / ${c.goal}名</span></div></a>`).join('');
+const label={imp:'重要',a:'A/ASの皆さまへ',e:'エントリーの皆さまへ',n:'お知らせ'};
+$('news').innerHTML=posts.filter(p=>p.cat==='n').sort(byDate).map(p=>`<a class="nw" href="#${p.id}"><span class="k">お知らせ</span><b>${esc(p.title)}</b><time>${fmt(p.date)}</time></a>`).join('');
+const nb=$('news');
+$('nPrev').onclick=()=>nb.scrollBy({left:-260,behavior:'smooth'});
+$('nNext').onclick=()=>nb.scrollBy({left:260,behavior:'smooth'});
+
+/* ===== カレンダー ===== */
+const now=new Date();
+const todayStr=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+let cy=now.getFullYear(),cm=now.getMonth();
+const key=(y,m,d)=>`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+function drawCal(){
+  $('cMonth').textContent=`${cy}年${cm+1}月`;
+  const first=new Date(cy,cm,1).getDay(),days=new Date(cy,cm+1,0).getDate(),prevDays=new Date(cy,cm,0).getDate();
+  let h=[...W].map(w=>`<div class="w">${w}</div>`).join('');
+  for(let i=0;i<first;i++)h+=`<div class="d o">${prevDays-first+1+i}</div>`;
+  for(let d=1;d<=days;d++){
+    const k=key(cy,cm,d),ev=events.filter(e=>e.date===k),dow=(first+d-1)%7;
+    const cls=`d${dow===0?' su':dow===6?' sa':''}${k===todayStr?' today':''}`;
+    h+=ev.length?`<a class="${cls}${ev.length>1?' many':''}" href="#${ev.length>1?'day-'+k:ev[0].id}" title="${esc(ev.map(e=>e.title).join(' / '))}">${d}</a>`:`<div class="${cls}">${d}</div>`;
+  }
+  const tail=(7-(first+days)%7)%7;
+  for(let i=1;i<=tail;i++)h+=`<div class="d o">${i}</div>`;
+  $('cal').innerHTML=h;
+  const pre=key(cy,cm,1).slice(0,7);
+  const list=events.filter(e=>e.date.startsWith(pre)&&e.major).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);
+  $('evTitle').textContent=(cy===now.getFullYear()&&cm===now.getMonth())?'今月の主要イベント':`${cm+1}月の主要イベント`;
+  $('evList').innerHTML=list.length?list.map(e=>`<li><a href="#${e.id}"><div class="dt"><b>${+e.date.slice(8)}</b><span>${cm+1}月(${wd(e.date)})</span></div><div><div class="nm">${esc(e.title)}</div><div class="pl">${esc(e.time)}・${esc(e.place)}</div></div></a></li>`).join(''):'<li class="empty">この月の主要イベントはありません。</li>';
+}
+$('cPrev').onclick=()=>{cm--;if(cm<0){cm=11;cy--}drawCal()};
+$('cNext').onclick=()=>{cm++;if(cm>11){cm=0;cy++}drawCal()};
+drawCal();
+
+/* ===== 詳細ページ（#id でルーティング） ===== */
+const para=t=>esc(t).split('\n').map(s=>`<p>${s}</p>`).join('');
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  let html='';
+  const p=posts.find(x=>x.id===h),e=events.find(x=>x.id===h),c=chapters.find(x=>x.id===h);
+  if(p)html=`<div class="meta">${p.cat==='imp'?'<span class="badge">重要</span>':''}<span>${label[p.cat]}</span><time>${fmt(p.date)}</time></div><h1>${esc(p.title)}</h1><div class="body">${para(p.body)}</div>`;
+  else if(e)html=`<div class="meta"><span>イベント</span></div><h1>${esc(e.title)}</h1><dl><dt>日付</dt><dd>${fmt(e.date)}（${wd(e.date)}）</dd><dt>時間</dt><dd>${esc(e.time)}</dd><dt>会場</dt><dd>${esc(e.place)}</dd></dl><div class="body">${para(e.body)}${e.link?`<p><a href="${esc(e.link)}" target="_blank" rel="noopener">公式ページを開く →</a></p>`:''}</div>`;
+  else if(c)html=`<div class="meta"><span>立上げ中チャプター</span><span>${esc(c.stage)}</span></div><h1>${esc(c.name)}</h1><dl><dt>エリア</dt><dd>${esc(c.area)}</dd><dt>メンバー</dt><dd>${c.now} / ${c.goal}名</dd></dl><div class="body">${para(c.body)}</div>`;
+  else if(h.startsWith('day-')){const d=h.slice(4),ev=events.filter(x=>x.date===d);html=`<div class="meta"><span>スケジュール</span></div><h1>${fmt(d)}（${wd(d)}）のイベント</h1><ul class="ev">${ev.map(x=>`<li><a href="#${x.id}"><div class="dt"><b>${+d.slice(8)}</b><span>${+d.slice(5,7)}月</span></div><div><div class="nm">${esc(x.title)}</div><div class="pl">${esc(x.time)}・${esc(x.place)}</div></div></a></li>`).join('')}</ul>`;}
+  else if(h==='contact')html=`<div class="meta"><span>お問い合わせ</span></div><h1>お問い合わせ</h1><div class="body"><p>東京NEリージョン サポートセンターへのお問い合わせは、下記までご連絡ください。</p><dl><dt>メール</dt><dd>（お問い合わせ先を設定してください）</dd><dt>受付時間</dt><dd>平日 10:00〜17:00</dd></dl></div>`;
+  document.body.classList.toggle('dt',!!html);
+  $('dBody').innerHTML=html;
+  if(html)scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
